@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Jerlin Prince Rosalla</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Formspree Integration enabled via script.js -->
+</head>
+
+<body>
+
+    <!-- Background Elements -->
+    <div class="stars"></div>
+    <div class="twinkling"></div>
+
+    <!-- Cute Kittens Popping Up -->
+    <div class="kitten kitten-1">🐱</div>
+    <div class="kitten kitten-2">😺</div>
+    <div class="kitten kitten-3">😸</div>
+    <div class="kitten kitten-4">😻</div>
+    <div class="kitten kitten-5">🐈</div>
+    <div class="kitten kitten-6">😽</div>
+
+    <!-- COUNTDOWN SCREEN (Time Lock) -->
+    <section id="countdown-screen" class="screen hidden">
+        <div class="content-box">
+            <h1 class="title">Her Story Begins In...</h1>
+            <div id="timer" class="name-glow" style="font-size: 3rem; margin: 2rem 0;">00d 00h 00m 00s</div>
+            <p class="sub-line">“Good things wait. And so does love.”</p>
+        </div>
+    </section>
+
+    <!-- LOCK SCREEN -->
+    <section id="lock-screen" class="screen active">
+        <div class="content-box">
+            <h1 class="title">A Story for <span class="name-glow">Jerlin Prince Rosalla</span></h1>
+            <p class="dialogue">“This story unlocks only for the right heart.”</p>
+
+            <div class="input-group">
+                <input type="password" id="password-input" placeholder="Enter Password" maxlength="8">
+                <button id="unlock-btn">Unlock</button>
+            </div>
+            <p id="error-msg" class="hidden">Incorrect password.</p>
+
+            <p class="sub-line">“Good things wait. And so do I.”</p>
+        </div>
+    </section>
+
+    <!-- PROLOGUE / STORY SECTION -->
+    <section id="story-section" class="screen hidden">
+        <div class="content-box">
+            <div id="story-text-container">
+                <!-- Story paragraphs will be injected here -->
+            </div>
+            <button id="continue-story-btn" class="hidden">Continue</button>
+        </div>
+    </section>
+
+    <!-- TRANSITION SCREEN -->
+    <section id="transition-screen" class="screen hidden">
+        <div class="content-box">
+            <p id="transition-text" class="quote">...</p>
+        </div>
+    </section>
+
+    <!-- QUESTIONS SECTION -->
+    <section id="questions-section" class="screen hidden">
+        <div class="content-box">
+            <div class="question-container">
+                <p id="question-text"></p>
+                <div class="input-area">
+                    <textarea id="answer-input" placeholder="Write your heart here..."></textarea>
+                    <div class="input-underline"></div>
+                </div>
+                <button id="next-question-btn">Next</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL SCENE -->
+    <section id="final-scene" class="screen hidden">
+        <div class="content-box">
+            <p class="final-message">
+                <span class="name-glow">Jerlin Prince Rosalla</span>,<br>
+                if love were a movie,<br>
+                you’d be my favorite scene.<br>
+                No matter where life takes us,<br>
+                I choose you — always.
+            </p>
+            <p class="signature">— Abishek</p>
+            <p class="final-line">“This is me… hugging you through the screen.”</p>
+            <p id="email-status"></p>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

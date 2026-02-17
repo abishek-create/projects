@@ -1,0 +1,425 @@
+/* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #ffc0e3 0%, #ffb3d9 25%, #ffa6d0 50%, #ff99c7 75%, #ff8cbd 100%);
+    /* Cute pink gradient background */
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    /* Prevent scrolling, fully immersive */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+/* Typography */
+h1,
+h2,
+.title,
+.quote,
+.final-message {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Background Floating Hearts & Sparkles */
+.stars,
+.twinkling {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.stars {
+    background: transparent;
+    z-index: 0;
+}
+
+.twinkling {
+    background: transparent;
+    z-index: 0;
+}
+
+/* Floating Hearts */
+.stars::before,
+.stars::after,
+.twinkling::before,
+.twinkling::after {
+    content: '💕';
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.3;
+    animation: float 15s infinite ease-in-out;
+}
+
+.stars::before {
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.stars::after {
+    content: '✨';
+    top: 60%;
+    right: 15%;
+    animation-delay: 3s;
+}
+
+.twinkling::before {
+    content: '🌸';
+    top: 40%;
+    left: 80%;
+    animation-delay: 6s;
+}
+
+.twinkling::after {
+    content: '💖';
+    top: 75%;
+    left: 20%;
+    animation-delay: 9s;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.3;
+    }
+
+    50% {
+        transform: translateY(-30px) rotate(10deg);
+        opacity: 0.6;
+    }
+}
+
+/* Utility: Screens */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    /* Flex to center content */
+    flex-direction: column;
+    justify-content: center;
+    /* Center vertically */
+    align-items: center;
+    /* Center horizontally */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1.5s ease-in-out, visibility 1.5s;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.15);
+    /* Light overlay for pink background */
+    backdrop-filter: blur(10px);
+    z-index: 1;
+}
+
+.screen.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.hidden {
+    display: none;
+    /* For logic hiding */
+}
+
+/* Content Box */
+.content-box {
+    max-width: 800px;
+    width: 100%;
+}
+
+/* Name Glow Effect */
+.name-glow {
+    color: #fff;
+    text-shadow: 0 0 5px #ff007f, 0 0 10px #ff007f, 0 0 20px #ff007f, 0 0 40px #ff007f;
+    animation: heartbeat 2s infinite ease-in-out;
+    transition: text-shadow 0.3s ease;
+    font-weight: 700;
+}
+
+.name-glow:hover {
+    text-shadow: 0 0 10px #ff007f, 0 0 20px #ff007f, 0 0 40px #ff007f, 0 0 80px #ff007f;
+}
+
+@keyframes heartbeat {
+    0% {
+        transform: scale(1);
+        text-shadow: 0 0 10px #ff007f;
+    }
+
+    50% {
+        transform: scale(1.02);
+        text-shadow: 0 0 20px #ff007f;
+    }
+
+    100% {
+        transform: scale(1);
+        text-shadow: 0 0 10px #ff007f;
+    }
+}
+
+/* Lock Screen */
+.title {
+    font-size: 3rem;
+    margin-bottom: 2rem;
+    letter-spacing: 1px;
+}
+
+.dialogue {
+    font-size: 1.2rem;
+    font-style: italic;
+    margin-bottom: 2rem;
+    color: #fff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.sub-line {
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+.input-group {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 1rem;
+}
+
+input[type="password"] {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+    color: #fff;
+    font-size: 1.5rem;
+    text-align: center;
+    padding: 0.5rem;
+    letter-spacing: 5px;
+    outline: none;
+    width: 200px;
+    transition: border-color 0.3s;
+}
+
+input[type="password"]:focus {
+    border-bottom: 1px solid #ff007f;
+}
+
+button {
+    background: transparent;
+    border: 1px solid #ff007f;
+    color: #ff007f;
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-family: 'Inter', sans-serif;
+}
+
+button:hover {
+    background: #ff007f;
+    color: #fff;
+    box-shadow: 0 0 20px rgba(255, 0, 127, 0.5);
+}
+
+#error-msg {
+    color: #ff3333;
+    font-size: 0.9rem;
+    height: 1.2rem;
+    letter-spacing: 1px;
+}
+
+/* Story Section */
+#story-text-container {
+    min-height: 200px;
+    /* Prevent jumpiness */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.story-paragraph {
+    font-size: 1.3rem;
+    line-height: 1.8;
+    color: #fff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    animation: fadeIn 2s ease-in-out;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Questions Section */
+#question-text {
+    font-size: 1.6rem;
+    margin-bottom: 3rem;
+    font-family: 'Playfair Display', serif;
+    line-height: 1.4;
+}
+
+.input-area {
+    margin-bottom: 3rem;
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+textarea {
+    width: 100%;
+    background: transparent;
+    border: none;
+    /* Fill in the blank aesthetic: Just a bottom border */
+    border-bottom: 2px dashed rgba(255, 0, 127, 0.4);
+    color: #fff;
+    font-size: 1.2rem;
+    font-family: 'Inter', sans-serif;
+    padding: 10px;
+    outline: none;
+    resize: none;
+    /* No resize handle */
+    min-height: 50px;
+    /* Start looking like a line */
+    overflow: hidden;
+    /* Auto-expand would be nice, but simple fixed for now or scroll */
+    text-align: center;
+}
+
+textarea:focus {
+    border-bottom: 2px solid #ff007f;
+}
+
+textarea::placeholder {
+    color: rgba(255, 255, 255, 0.2);
+    font-style: italic;
+}
+
+/* Transition Screen Quote */
+.quote {
+    font-size: 2rem;
+    font-style: italic;
+    color: #ff007f;
+    text-shadow: 0 0 10px rgba(255, 0, 127, 0.3);
+}
+
+/* Final Scene */
+.final-message {
+    font-size: 2rem;
+    line-height: 1.6;
+    margin-bottom: 3rem;
+}
+
+.signature {
+    font-size: 1.5rem;
+    margin-top: 2rem;
+    text-align: right;
+    margin-right: 20%;
+    color: #ff007f;
+}
+
+.final-line {
+    margin-top: 4rem;
+    font-size: 1rem;
+    opacity: 0.6;
+    font-style: italic;
+}
+
+/* Utility to hide elements */
+.hidden {
+    display: none !important;
+}
+
+/* Cute Kittens Popping Up Animation */
+.kitten {
+    position: fixed;
+    font-size: 3rem;
+    pointer-events: none;
+    z-index: 10;
+    animation: popUp 8s infinite ease-in-out;
+    opacity: 0;
+}
+
+.kitten-1 {
+    top: 10%;
+    left: 5%;
+    animation-delay: 0s;
+}
+
+.kitten-2 {
+    top: 20%;
+    right: 10%;
+    animation-delay: 2s;
+}
+
+.kitten-3 {
+    bottom: 15%;
+    left: 15%;
+    animation-delay: 4s;
+}
+
+.kitten-4 {
+    top: 50%;
+    right: 5%;
+    animation-delay: 6s;
+}
+
+.kitten-5 {
+    bottom: 25%;
+    right: 20%;
+    animation-delay: 1s;
+}
+
+.kitten-6 {
+    top: 70%;
+    left: 10%;
+    animation-delay: 3s;
+}
+
+@keyframes popUp {
+
+    0%,
+    100% {
+        opacity: 0;
+        transform: scale(0) rotate(0deg);
+    }
+
+    10%,
+    90% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+
+    50% {
+        transform: scale(1.2) rotate(10deg);
+    }
+}
